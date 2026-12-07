@@ -1,0 +1,67 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>Flappy Bird — ألعاب Dark Gift 🐦</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/game-flappy.css">
+</head>
+<body class="flappy-body">
+
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html">الخلفيات</a>
+      <a href="games.html" class="active">الألعاب</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="tiktok.html">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <!-- منطقة اللعب: على الموبايل بعرض الموبايل، وعلى الكمبيوتر الشاشة كلها -->
+  <div id="flappy-wrap">
+    <div id="flappy-container">
+
+      <!-- السكور -->
+      <div class="flappy-score" id="flappy-score-val">0</div>
+
+      <!-- زرار التوقف المؤقت -->
+      <button class="pause-btn-circle" id="flappy-pause-btn" type="button">⏸</button>
+
+      <!-- شاشة التوقف المؤقت -->
+      <div id="flappy-pauseOverlay" class="flappy-screen">
+        <h2 class="screen-title pause-title">⏸ توقف مؤقت</h2>
+        <div class="screen-buttons">
+          <button class="win-btn" id="flappy-resume-btn" type="button">استمرار ▶️</button>
+          <a href="games.html" class="btn-nav-back">القائمة الرئيسية 📋</a>
+        </div>
+      </div>
+
+      <!-- شاشة البداية / نهاية اللعبة -->
+      <div id="flappy-msg-screen" class="flappy-screen">
+        <div class="eyebrow">تحدي رد الفعل السريع</div>
+        <h2 id="flappy-msg-title" class="screen-title">طير وتحدى أصحابك! 🐦</h2>
+        <p id="flappy-msg-desc" class="screen-desc">اضغط على الشاشة أو مسطرة الكيبورد Space لتجعل العصفور يطير.</p>
+        <button class="win-btn" id="flappy-start-btn" type="button">إبدأ اللعب 🎮</button>
+        <a href="games.html" class="btn-nav-back screen-back">القائمة الرئيسية 📋</a>
+      </div>
+
+      <!-- العصفور -->
+      <div id="flappy-bird"></div>
+
+    </div>
+  </div>
+
+  <script src="../JS/shared.js"></script>
+
+  <script src="../JS/game-flappy.js"></script>
+</body>
+</html>

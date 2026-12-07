@@ -1,0 +1,64 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>تحويل نص إلى QR — أدوات Dark Gift ▦</title>
+  <!-- مكتبة توليد رمز QR -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- التصميم: ملف أساسي مشترك + ملف الأداة -->
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/tool-qr.css">
+</head>
+<body>
+
+  <!-- شريط الموقع — أعلى الصفحة -->
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html">الخلفيات</a>
+      <a href="games.html">الألعاب</a>
+      <a href="tools.html" class="active">الأدوات</a>
+      <a href="tiktok.html">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <main class="page-container tool-page">
+    <a href="tools.html" class="back-btn">→ العودة للأدوات</a>
+
+    <div class="tool-panel">
+      <h2 class="panel-title">تحويل نص إلى QR</h2>
+      <p class="panel-desc">أنشئ رمز QR لأي رابط أو نص عربي أو إنجليزي</p>
+
+      <label>النص أو الرابط</label>
+      <textarea id="qrTextInput" placeholder="اكتب النص هنا..."></textarea>
+
+      <button class="action-btn" id="qrBtn" type="button">توليد الرمز</button>
+
+      <div id="qrOutput">
+        <canvas id="qrCanvas"></canvas>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">🎁 Dark Gift</div>
+      <div class="footer-desc">أدوات • ألعاب • خلفيات • وأكثر</div>
+      <div class="footer-bottom">© 2026 Dark Gift</div>
+    </div>
+  </footer>
+
+  <!-- ملفات الجافاسكريبت: المشترك الأول وبعده ملف الأداة -->
+  <script src="../JS/shared.js"></script>
+  <script src="../JS/tool-qr.js"></script>
+</body>
+</html>

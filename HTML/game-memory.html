@@ -1,0 +1,78 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>كروت الذاكرة — ألعاب Dark Gift 🧠</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/game-memory.css">
+</head>
+<body>
+
+  <!-- شريط الموقع — أعلى الصفحة -->
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html">الخلفيات</a>
+      <a href="games.html" class="active">الألعاب</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="tiktok.html">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <!-- صفحة لعبة كروت الذاكرة -->
+  <main class="page-container game-page" id="mem-page">
+
+    <div class="eyebrow">تدريب الذاكرة البصرية</div>
+    <h1>طابق <span>الإيموجي</span> 🧠</h1>
+
+    <!-- العدادات واختيار الصعوبة -->
+    <div class="hud">
+      <div class="stat-pill stat-moves">المحاولات <b id="mem-moves">0</b></div>
+      <div class="stat-pill stat-matches">الأزواج <b id="mem-matches">0</b>/<b class="mono" id="mem-total">10</b></div>
+      <div class="select-wrap">
+        <select id="mem-difficulty">
+          <option value="easy" selected>سهل (4×5) 🥱</option>
+          <option value="medium">متوسط (5×6) 🤔</option>
+          <option value="hard">صعب (6×6) 🔥</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- شبكة الكروت -->
+    <div class="game-grid" id="mem-grid"></div>
+
+    <div class="actions">
+      <button id="mem-reset-btn" type="button">إعادة اللعبة 🔄</button>
+      <a href="games.html" class="btn-nav-back">القائمة الرئيسية 📋</a>
+    </div>
+
+  </main>
+
+  <!-- شاشة الفوز / انتهاء الوقت -->
+  <div id="mem-winOverlay" class="overlay-modal">
+    <h2 id="mem-winTitle">🏆 عاش يا وحش!</h2>
+    <p id="mem-winDesc"></p>
+    <button class="win-btn" id="mem-win-btn" type="button">جولة جديدة 🔄</button>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">🎁 Dark Gift</div>
+      <div class="footer-desc">أدوات • ألعاب • خلفيات • وأكثر</div>
+      <div class="footer-bottom">© 2026 Dark Gift</div>
+    </div>
+  </footer>
+
+  <!-- ملف اللعبة -->
+  <script src="../JS/shared.js"></script>
+  <script src="../JS/game-memory.js"></script>
+</body>
+</html>

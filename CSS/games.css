@@ -1,0 +1,15 @@
+/* ============================================================
+   Dark Gift — صفحة قائمة الألعاب (HTML/games.html)
+   الشكل الأساسي جاي من base.css، وهنا تفاصيل الصفحة بس
+   ============================================================ */
+
+/* كارت اللعبة بيتحرك شوية عند الوقوف عليه */
+.category-card .category-icon { font-size: 2.2rem; }
+
+/* ---------- الكمبيوتر: الألعاب في 3 أعمدة ---------- */
+@media (min-width: 900px) {
+  .categories-grid { grid-template-columns: repeat(3, 1fr); }
+  .category-card { flex-direction: column; align-items: flex-start; gap: 18px; padding: 30px; }
+  .category-info { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .category-link { font-size: 1.05rem; }
+}

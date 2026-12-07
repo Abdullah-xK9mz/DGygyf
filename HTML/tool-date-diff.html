@@ -1,0 +1,102 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>فرق التواريخ — أدوات Dark Gift 📅</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- التصميم: ملف أساسي مشترك + ملف الأداة -->
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/tool-date-diff.css">
+</head>
+<body>
+
+  <!-- شريط الموقع — أعلى الصفحة -->
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html">الخلفيات</a>
+      <a href="games.html">الألعاب</a>
+      <a href="tools.html" class="active">الأدوات</a>
+      <a href="tiktok.html">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <main class="page-container tool-page">
+    <a href="tools.html" class="back-btn">→ العودة للأدوات</a>
+
+    <div class="tool-panel">
+      <h2 class="panel-title">حاسبة الفرق بين تاريخين</h2>
+      <p class="panel-desc">حساب الفارق المدقق بالسنين والأشهر والأيام بين أي تاريخين</p>
+
+      <div class="form-row">
+        <div>
+          <label>التاريخ الأول</label>
+          <div class="custom-date-trigger" id="diffStartTrigger">
+            <input type="text" id="diffStartDisplay" class="en-num date-display" readonly placeholder="اختر التاريخ الأول...">
+          </div>
+        </div>
+        <div>
+          <label>التاريخ الثاني</label>
+          <div class="custom-date-trigger" id="diffEndTrigger">
+            <input type="text" id="diffEndDisplay" class="en-num date-display" readonly placeholder="اختر التاريخ الثاني...">
+          </div>
+        </div>
+      </div>
+
+      <div class="result-box diff-result" id="dateDiffOutput">اختر التاريخين لرؤية الفارق التفصيلي</div>
+    </div>
+
+    <!-- نافذة اختيار التاريخ (مشتركة) -->
+    <div class="custom-picker-modal" id="pickerModal">
+      <div class="custom-picker-card">
+        <h3 id="pickerModalTitle" class="picker-title">تحديد التاريخ</h3>
+        <div class="picker-columns">
+          <div class="picker-col">
+            <label>اليوم</label>
+            <button class="step-btn" type="button" id="pDayUp">+</button>
+            <input type="number" id="pDay" class="en-num" min="1" max="31" value="1">
+            <button class="step-btn" type="button" id="pDayDown">-</button>
+          </div>
+          <div class="picker-col">
+            <label>الشهر</label>
+            <button class="step-btn" type="button" id="pMonthUp">+</button>
+            <input type="number" id="pMonth" class="en-num" min="1" max="12" value="1">
+            <button class="step-btn" type="button" id="pMonthDown">-</button>
+          </div>
+          <div class="picker-col">
+            <label>السنة</label>
+            <button class="step-btn" type="button" id="pYearUp">+</button>
+            <input type="number" id="pYear" class="en-num" min="1900" max="2099" value="2000">
+            <button class="step-btn" type="button" id="pYearDown">-</button>
+          </div>
+        </div>
+        <div class="picker-actions">
+          <button class="btn-cancel" type="button" id="pickerCancel">إلغاء</button>
+          <button class="btn-clear" type="button" id="pickerClear">محو</button>
+          <button class="btn-set" type="button" id="pickerSet">تعيين</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">🎁 Dark Gift</div>
+      <div class="footer-desc">أدوات • ألعاب • خلفيات • وأكثر</div>
+      <div class="footer-bottom">© 2026 Dark Gift</div>
+    </div>
+  </footer>
+
+  <!-- ملفات الجافاسكريبت: المشترك الأول وبعده ملف الأداة -->
+  <script src="../JS/shared.js"></script>
+  <script src="../JS/tool-date-diff.js"></script>
+</body>
+</html>

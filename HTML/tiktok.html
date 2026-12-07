@@ -1,0 +1,71 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>Dark Gift — TikTok Downloader</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/tiktok.css">
+</head>
+<body>
+
+  <!-- شريط الموقع — أعلى الصفحة -->
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html">الخلفيات</a>
+      <a href="games.html">الألعاب</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="tiktok.html" class="active">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <div class="page-container">
+
+    <div class="container">
+      <h1>TikTok Downloader</h1>
+      <p class="subtitle">تحميل الفيديوهات والصور بدون علامة مائية</p>
+
+      <!-- مكان لصق الروابط -->
+      <div class="input-group">
+        <textarea id="linksInput" placeholder="🔗 الصق رابط تيك توك هنا..."></textarea>
+        <button type="button" class="btn-paste" id="pasteBtn">📋 لصق من الحافظة</button>
+      </div>
+
+      <button class="btn-main" id="downloadBtn" type="button">⬇️ تحميل بدون علامة مائية</button>
+      <a href="../index.html" class="btn-back">⬅️ العودة للرئيسية</a>
+
+      <div class="loader" id="loader">جاري جلب المحتوى...</div>
+
+      <!-- النتائج بتظهر هنا -->
+      <div class="results-grid" id="results"></div>
+    </div>
+
+  </div>
+
+  <!-- معاينة الصور -->
+  <div class="modal" id="imageModal">
+    <span class="modal-close" id="modalClose">×</span>
+    <img class="modal-content" id="modalImage" src="" alt="معاينة">
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">🎁 Dark Gift</div>
+      <div class="footer-desc">أدوات • ألعاب • خلفيات • وأكثر</div>
+      <div class="footer-bottom">© 2026 Dark Gift</div>
+    </div>
+  </footer>
+
+  <script src="../JS/shared.js"></script>
+
+  <script src="../JS/tiktok.js"></script>
+</body>
+</html>

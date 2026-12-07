@@ -1,0 +1,637 @@
+/* ============================================================
+   Dark Gift — الملف الأساسي المشترك
+   بيتحمّل في كل صفحة، وفيه:
+   1) المتغيّرات (الألوان)
+   2) الخطوط وإعدادات الصفحة الأساسية (RTL + Reset)
+   3) شريط الموقع (Header) والفوتر (Footer)
+   4) عناصر مشتركة بين أكتر من صفحة (هيرو، كروت الأقسام، أزرار، حقول الإدخال)
+   5) نافذة اختيار التاريخ (بتستخدمها حاسبة العمر وفرق التواريخ)
+   6) تصميم الكمبيوتر (الشاشات الكبيرة)
+   ============================================================ */
+
+/* ---------- 1) المتغيّرات ---------- */
+:root {
+  /* الألوان الأساسية للموقع */
+  --primary: #0084ff;
+  --secondary: #00c6ff;
+  --bg: #090d16;
+  --card-bg: #131c2e;
+  --card-hover: #1b2842;
+  --text: #f1f5f9;
+  --text-muted: #64748b;
+  --border: #1e2d4a;
+  --primary-cyan: #00f2fe;
+  --secondary-blue: #4facfe;
+  --danger: #ef4444;
+
+  /* ألوان صفحات الألعاب */
+  --panel: #12151c;
+  --panel-trans: #12151cdd;
+  --panel-line: #232833;
+  --ink: #e7ebf2;
+  --ink-dim: #8892a0;
+  --cyan: #3ec9d6;
+  --cyan-dim: #14343a;
+  --pink: #ff3d7f;
+  --pink-dim: #3d1526;
+  --amber: #f2b134;
+  --win: #52d17c;
+  --card-back-1: #1a2130;
+  --card-back-2: #232c40;
+  --card-front: #171b24;
+  --cell-bg: #0d1016;
+  --cell-hover: #171b24;
+
+  /* ارتفاع شريط الموقع — بيتغير على الكمبيوتر */
+  --header-h: 65px;
+}
+
+/* ---------- 2) الخطوط والإعدادات الأساسية (Reset + RTL) ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Amiri', 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img { max-width: 100%; }
+
+/* الأرقام تظهر إنجليزي دايماً */
+.en-num {
+  font-family: 'Amiri', Arial, Roboto, 'Segoe UI', sans-serif !important;
+  font-variant-numeric: lining-nums proportional-nums !important;
+  font-feature-settings: "lnum" 1 !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  display: inline-block;
+}
+
+/* ---------- 3) شريط الموقع ---------- */
+header,
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  background: rgba(9, 13, 22, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--secondary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+nav { display: flex; gap: 22px; }
+
+nav a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: 0.2s;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+nav a:hover,
+nav a.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ---------- الفوتر ---------- */
+footer {
+  background: #090d16;
+  border-top: 1px solid var(--border);
+  padding: 30px 20px;
+  text-align: center;
+  width: 100%;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo { font-size: 1.2rem; font-weight: 800; color: var(--secondary); }
+.footer-desc { color: var(--text-muted); font-size: 0.88rem; font-weight: 600; }
+.footer-bottom { margin-top: 10px; color: #475569; font-size: 0.8rem; }
+
+/* ---------- حاوية الصفحة ---------- */
+.page-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 95px 20px 40px 20px;
+  flex: 1;
+}
+
+/* ---------- 4) عناصر مشتركة ---------- */
+
+/* هيرو الصفحة (العنوان الكبير فوق) */
+.hero,
+.page-hero {
+  text-align: center;
+  padding: 40px 20px;
+  background: radial-gradient(circle at center, rgba(0, 102, 255, 0.08) 0%, transparent 70%);
+  border-radius: 20px;
+  margin-bottom: 25px;
+  border: 1px solid var(--border);
+}
+
+.hero h1,
+.page-hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+}
+
+.hero p,
+.page-hero p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* عنوان قسم */
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 18px;
+  text-align: right;
+  border-right: 4px solid var(--primary);
+  padding-right: 10px;
+}
+
+/* كروت الأقسام الكبيرة (الرئيسية + قائمة الألعاب) */
+.categories-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.category-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  width: 100%;
+}
+
+.category-card:hover {
+  background: var(--card-hover);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.category-info { display: flex; align-items: center; gap: 18px; }
+
+.category-icon {
+  font-size: 2.2rem;
+  background: #090d16;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.category-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.category-text h3 { margin: 0 0 4px 0; font-size: 1.15rem; color: #fff; font-weight: 700; }
+.category-text p { margin: 0; color: var(--text-muted); font-size: 0.88rem; }
+.category-link { color: var(--secondary); font-weight: 700; font-size: 0.92rem; transition: 0.2s; }
+.category-card:hover .category-link { transform: translateX(-4px); }
+
+/* كروت صغيرة (ترقبوا) */
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.update-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.update-icon {
+  font-size: 1.5rem;
+  background: #090d16;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.update-text { font-size: 0.92rem; font-weight: 700; color: #e2e8f0; }
+
+/* ---------- الحقول والأزرار المشتركة ---------- */
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  background: #090d16;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="number"] {
+  font-family: 'Amiri', Arial, Roboto, 'Segoe UI', sans-serif !important;
+  font-variant-numeric: lining-nums proportional-nums !important;
+  font-feature-settings: "lnum" 1 !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  display: inline-block;
+}
+
+input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+
+textarea { resize: vertical; min-height: 90px; }
+
+.form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.form-row > * { flex: 1; min-width: 140px; }
+
+.action-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #0066ff, #00c6ff);
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: opacity 0.2s;
+  box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+}
+
+.action-btn:hover { opacity: 0.9; }
+
+.btn-ghost {
+  background: #090d16;
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.btn-ghost:hover { border-color: var(--primary); }
+
+.result-box {
+  margin-top: 18px;
+  background: #090d16;
+  border: 1px dashed var(--primary);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary);
+  word-break: break-all;
+}
+
+.dropzone {
+  border: 2px dashed var(--border);
+  background: #090d16;
+  border-radius: 12px;
+  padding: 25px 15px;
+  text-align: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.dropzone:hover { border-color: var(--primary); color: var(--text); }
+
+/* زر الرجوع المستخدم في صفحات الألعاب */
+.btn-nav-back {
+  padding: 9px 20px;
+  font-size: 13.5px;
+  font-family: inherit;
+  font-weight: 700;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--panel-line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-nav-back:hover { border-color: var(--cyan); }
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #00f3ff;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* ---------- 5) نافذة اختيار التاريخ ---------- */
+.custom-date-trigger {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.custom-picker-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(9, 13, 22, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 1500;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.custom-picker-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.picker-title {
+  text-align: center;
+  color: var(--secondary);
+  font-size: 1.1rem;
+}
+
+.picker-columns { display: flex; gap: 10px; margin: 20px 0; }
+
+.picker-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #090d16;
+  padding: 10px 5px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.picker-col label {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  margin: 0 0 8px 0;
+  font-weight: bold;
+}
+
+.step-btn {
+  width: 100%;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--secondary);
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-btn:active { background: var(--primary); color: #fff; }
+
+.picker-col input {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 8px 0;
+  padding: 8px 4px;
+  border-radius: 6px;
+}
+
+.picker-actions { display: flex; gap: 8px; margin-top: 15px; }
+
+.picker-actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-set { background: var(--primary); color: #fff; }
+.btn-clear { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+.btn-cancel { background: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.4) !important; }
+
+/* ---------- إطار صفحات الأدوات (بتستخدمها كل صفحات الأدوات) ---------- */
+.back-btn {
+  background: #090d16;
+  border: 1px solid var(--border);
+  color: #94a3b8;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.back-btn:hover { color: #fff; border-color: var(--primary); }
+
+.tool-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.panel-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--secondary);
+  margin-bottom: 5px;
+}
+
+.panel-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+/* ---------- الموبايل (أقل من 768) — نفس الشكل القديم ---------- */
+@media (max-width: 768px) {
+  header,
+  .site-header { padding: 0 15px; }
+
+  nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    max-width: 65%;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { font-size: 0.78rem; padding: 4px 8px; white-space: nowrap; }
+
+  .hero h1,
+  .page-hero h1 { font-size: 1.6rem; }
+
+  .page-container { padding: 85px 15px 30px 15px; }
+}
+
+/* ---------- 6) الكمبيوتر (شاشات كبيرة) — كل حاجة أوسع وأكبر ---------- */
+@media (min-width: 900px) {
+  :root { --header-h: 76px; }
+
+  header,
+  .site-header { padding: 0 40px; }
+
+  .logo { font-size: 1.45rem; }
+
+  nav { gap: 26px; }
+  nav a { font-size: 1rem; padding: 8px 14px; }
+
+  .page-container {
+    max-width: 1280px;
+    padding: 125px 40px 60px 40px;
+  }
+
+  .hero,
+  .page-hero { padding: 55px 40px; border-radius: 24px; }
+  .hero h1,
+  .page-hero h1 { font-size: 2.8rem; }
+  .hero p,
+  .page-hero p { font-size: 1.2rem; }
+
+  .section-title { font-size: 1.6rem; padding-right: 14px; }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .category-card { padding: 26px 30px; }
+  .category-icon { width: 74px; height: 74px; font-size: 2.6rem; }
+  .category-text h3 { font-size: 1.4rem; }
+  .category-text p { font-size: 1rem; }
+  .category-link { font-size: 1.05rem; }
+
+  .updates-grid { grid-template-columns: repeat(3, 1fr); }
+  .update-card { padding: 20px 22px; }
+  .update-text { font-size: 1.05rem; }
+
+  label { font-size: 1rem; }
+  input[type="text"],
+  input[type="number"],
+  textarea,
+  select { font-size: 1.1rem; padding: 15px 16px; }
+  .action-btn { font-size: 1.1rem; padding: 16px; border-radius: 14px; }
+  .result-box { font-size: 1.45rem; padding: 22px; }
+  .btn-nav-back { font-size: 15px; padding: 12px 26px; }
+
+  footer { padding: 45px 40px; }
+  .footer-logo { font-size: 1.5rem; }
+  .footer-desc { font-size: 1rem; }
+  .footer-bottom { font-size: 0.9rem; }
+
+  .custom-picker-card { max-width: 440px; padding: 28px; }
+  .picker-col input { font-size: 1.3rem; }
+  .step-btn { height: 44px; font-size: 1.4rem; }
+}
+
+/* ---------- إطار صفحات الأدوات على الكمبيوتر ---------- */
+@media (min-width: 900px) {
+  .tool-panel { padding: 42px; border-radius: 24px; }
+  .panel-title { font-size: 2rem; }
+  .panel-desc { font-size: 1.1rem; margin-bottom: 30px; }
+  .back-btn { font-size: 1rem; padding: 12px 24px; margin-bottom: 26px; }
+  .form-row { gap: 20px; }
+  .dropzone { padding: 40px 20px; }
+}

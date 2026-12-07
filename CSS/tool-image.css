@@ -1,0 +1,39 @@
+/* ============================================================
+   Dark Gift — أداة تحويل الصور و ICO (HTML/tool-image.html)
+   1) مكان اختيار الصورة
+   2) معاينة الصورة
+   3) تصميم الكمبيوتر
+   ============================================================ */
+
+/* ---------- 1) مكان اختيار الصورة ---------- */
+.hidden-input { display: none; }
+
+.dropzone-icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+
+#imgConvLabel { margin-top: 6px; }
+
+/* ---------- 2) معاينة الصورة ---------- */
+#imgConvPreviewBox {
+  display: none;
+  text-align: center;
+  margin-top: 15px;
+}
+
+#imgConvPreview {
+  max-height: 150px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.img-options { margin-top: 15px; }
+
+/* ---------- 3) الكمبيوتر ---------- */
+@media (min-width: 900px) {
+  .dropzone-icon { font-size: 3rem; }
+
+  #imgConvPreview { max-height: 260px; border-radius: 12px; }
+
+  #imgConvPreviewBox { margin-top: 22px; }
+
+  .img-options { margin-top: 22px; }
+}

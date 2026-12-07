@@ -1,0 +1,77 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>مولّد البار كود — أدوات Dark Gift 📊</title>
+  <!-- مكتبة توليد البار كود -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- التصميم: ملف أساسي مشترك + ملف الأداة -->
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/tool-barcode.css">
+</head>
+<body>
+
+  <!-- شريط الموقع — أعلى الصفحة -->
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html">الخلفيات</a>
+      <a href="games.html">الألعاب</a>
+      <a href="tools.html" class="active">الأدوات</a>
+      <a href="tiktok.html">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <main class="page-container tool-page">
+    <a href="tools.html" class="back-btn">→ العودة للأدوات</a>
+
+    <div class="tool-panel">
+      <h2 class="panel-title">مولّد البار كود الشريطي</h2>
+      <p class="panel-desc">إنشاء كافة أنواع أكواد البار كود الشريطية المستطيلة</p>
+
+      <label>اختر نوع البار كود</label>
+      <select id="barcodeFormat" class="en-num">
+        <option value="CODE128">CODE 128 (شامل: أرقام، حروف، رموز)</option>
+        <option value="EAN13">EAN-13 (منتجات تجارية - 13 رقم)</option>
+        <option value="EAN8">EAN-8 (منتجات صغيرة - 8 أرقام)</option>
+        <option value="UPC">UPC-A (منتجات - 12 رقم)</option>
+        <option value="UPCE">UPC-E (منتجات مصغرة - 6 إلى 8 أرقام)</option>
+        <option value="CODE39">CODE 39 (أرقام وحروف كبيرة)</option>
+        <option value="CODE93">CODE 93 (كود 93 مدمج)</option>
+        <option value="ITF14">ITF (تغليف وشحن - أرقام زوجية)</option>
+        <option value="CODABAR">CODABAR (مكتبات وبنوك)</option>
+      </select>
+
+      <label>الكود أو الرقم المراد تشفيره</label>
+      <input type="text" id="barcodeInput" class="en-num" value="123456789012" placeholder="أدخل النص أو الرقم هنا...">
+
+      <button class="action-btn" id="barcodeBtn" type="button">إنشاء البار كود</button>
+
+      <div class="barcode-output">
+        <svg id="barcodeCanvas"></svg>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">🎁 Dark Gift</div>
+      <div class="footer-desc">أدوات • ألعاب • خلفيات • وأكثر</div>
+      <div class="footer-bottom">© 2026 Dark Gift</div>
+    </div>
+  </footer>
+
+  <!-- ملفات الجافاسكريبت: المشترك الأول وبعده ملف الأداة -->
+  <script src="../JS/shared.js"></script>
+  <script src="../JS/tool-barcode.js"></script>
+</body>
+</html>

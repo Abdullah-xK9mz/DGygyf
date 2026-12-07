@@ -1,0 +1,158 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>أدوات Dark Gift 🛠️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/tools.css">
+</head>
+<body>
+
+  <!-- شريط الموقع — أعلى الصفحة -->
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html">الخلفيات</a>
+      <a href="games.html">الألعاب</a>
+      <a href="tools.html" class="active">الأدوات</a>
+      <a href="tiktok.html">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <div class="page-container">
+
+    <div class="page-hero">
+      <h1>🛠️ أدوات Dark Gift</h1>
+      <p>أدوات سريعة ومفيدة في مكان واحد</p>
+    </div>
+
+    <!-- مربع البحث -->
+    <div class="search-box">
+      <input type="text" id="toolSearchInput" placeholder="ابحث عن أداة...">
+    </div>
+
+    <!-- التصنيفات -->
+    <div class="categories-filter">
+      <button class="cat-btn active" data-category="all" type="button">الكل</button>
+      <button class="cat-btn" data-category="images" type="button">الصور</button>
+      <button class="cat-btn" data-category="codes" type="button">الرموز</button>
+      <button class="cat-btn" data-category="calc" type="button">الحسابات</button>
+      <button class="cat-btn" data-category="conv" type="button">التحويل</button>
+    </div>
+
+    <!-- كروت الأدوات: كل كارت بيفتح صفحة الأداة بتاعته -->
+    <div class="tools-grid" id="toolsNav">
+
+      <a class="tool-card" href="tool-image.html" data-category="images" data-keywords="تحويل الصور و ICO صيغ الصور أبعاد آيقونات البرامج والمواقع">
+        <div class="tool-card-content">
+          <div class="tool-card-header">
+            <span class="icon">🖼️</span>
+            <h3>تحويل الصور و ICO</h3>
+          </div>
+          <p>تحويل صيغ الصور وتغيير أبعادها</p>
+        </div>
+        <span class="use-tool-btn">استخدام الأداة ←</span>
+      </a>
+
+      <a class="tool-card" href="tool-units.html" data-category="conv" data-keywords="تحويل وحدات الطول الوزن درجة الحرارة">
+        <div class="tool-card-content">
+          <div class="tool-card-header">
+            <span class="icon">📐</span>
+            <h3>تحويل الوحدات</h3>
+          </div>
+          <p>الطول والوزن ودرجة الحرارة</p>
+        </div>
+        <span class="use-tool-btn">استخدام الأداة ←</span>
+      </a>
+
+      <a class="tool-card" href="tool-qr.html" data-category="codes" data-keywords="تحويل نص إلى QR رمز رابط">
+        <div class="tool-card-content">
+          <div class="tool-card-header">
+            <span class="icon">▦</span>
+            <h3>تحويل نص إلى QR</h3>
+          </div>
+          <p>إنشاء رمز QR من نص أو رابط</p>
+        </div>
+        <span class="use-tool-btn">استخدام الأداة ←</span>
+      </a>
+
+      <a class="tool-card" href="tool-barcode.html" data-category="codes" data-keywords="مولّد البار كود الشريطي أكواد">
+        <div class="tool-card-content">
+          <div class="tool-card-header">
+            <span class="icon">📊</span>
+            <h3>مولّد البار كود</h3>
+          </div>
+          <p>إنشاء كافة أنواع أكواد البار كود الشريطية</p>
+        </div>
+        <span class="use-tool-btn">استخدام الأداة ←</span>
+      </a>
+
+      <a class="tool-card" href="tool-bmi.html" data-category="calc" data-keywords="مؤشر كتلة الجسم BMI حساب الوزن والطول">
+        <div class="tool-card-content">
+          <div class="tool-card-header">
+            <span class="icon">⚖️</span>
+            <h3>مؤشر كتلة الجسم</h3>
+          </div>
+          <p>حساب مؤشر كتلة الجسم والوزن المثالي</p>
+        </div>
+        <span class="use-tool-btn">استخدام الأداة ←</span>
+      </a>
+
+      <a class="tool-card" href="tool-password.html" data-category="codes" data-keywords="مولّد كلمات السر قوية وعشوائية أمان">
+        <div class="tool-card-content">
+          <div class="tool-card-header">
+            <span class="icon">🔐</span>
+            <h3>مولّد كلمات السر</h3>
+          </div>
+          <p>توليد كلمات سر قوية وعشوائية</p>
+        </div>
+        <span class="use-tool-btn">استخدام الأداة ←</span>
+      </a>
+
+      <a class="tool-card" href="tool-age.html" data-category="calc" data-keywords="حاسبة العمر تاريخ الميلاد بالتفصيل">
+        <div class="tool-card-content">
+          <div class="tool-card-header">
+            <span class="icon">🎂</span>
+            <h3>حاسبة العمر</h3>
+          </div>
+          <p>احسب عمرك بالتفصيل (سنة، شهر، يوم)</p>
+        </div>
+        <span class="use-tool-btn">استخدام الأداة ←</span>
+      </a>
+
+      <a class="tool-card" href="tool-date-diff.html" data-category="calc" data-keywords="فرق التواريخ حساب الفارق بين تاريخين">
+        <div class="tool-card-content">
+          <div class="tool-card-header">
+            <span class="icon">📅</span>
+            <h3>فرق التواريخ</h3>
+          </div>
+          <p>حساب الفارق المدقق بين أي تاريخين</p>
+        </div>
+        <span class="use-tool-btn">استخدام الأداة ←</span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">🎁 Dark Gift</div>
+      <div class="footer-desc">أدوات • ألعاب • خلفيات • وأكثر</div>
+      <div class="footer-bottom">© 2026 Dark Gift</div>
+    </div>
+  </footer>
+
+  <script src="../JS/shared.js"></script>
+
+  <script src="../JS/tools.js"></script>
+</body>
+</html>

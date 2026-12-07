@@ -1,0 +1,91 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>تحويل الصور و ICO — أدوات Dark Gift 🖼️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- التصميم: ملف أساسي مشترك + ملف الأداة -->
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/tool-image.css">
+</head>
+<body>
+
+  <!-- شريط الموقع — أعلى الصفحة -->
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html">الخلفيات</a>
+      <a href="games.html">الألعاب</a>
+      <a href="tools.html" class="active">الأدوات</a>
+      <a href="tiktok.html">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <main class="page-container tool-page">
+    <a href="tools.html" class="back-btn">→ العودة للأدوات</a>
+
+    <div class="tool-panel">
+      <h2 class="panel-title">محول الصور وتوليد ملفات ICO</h2>
+      <p class="panel-desc">تحويل صيغ الصور وتغيير أبعادها أو إنشائها بصيغة آيقونات البرامج والمواقع (.ico)</p>
+
+      <!-- مكان اختيار الصورة -->
+      <div class="dropzone" id="imgDropzone">
+        <span class="dropzone-icon">📁</span>
+        <p id="imgConvLabel">اضغط هنا لاختيار الصورة</p>
+        <input type="file" id="imgConverterInput" accept="image/*" class="hidden-input">
+      </div>
+
+      <!-- معاينة الصورة -->
+      <div id="imgConvPreviewBox">
+        <img id="imgConvPreview" src="" alt="المعاينة">
+      </div>
+
+      <!-- اختيار الصيغة والحجم -->
+      <div class="form-row img-options">
+        <div>
+          <label>الصيغة المطلوبة</label>
+          <select id="imgTargetFormat">
+            <option value="ico">ICO (آيقونة برامج ومواقع)</option>
+            <option value="png">PNG</option>
+            <option value="jpeg">JPG / JPEG</option>
+            <option value="webp">WEBP</option>
+          </select>
+        </div>
+        <div id="icoSizeGroup">
+          <label>حجم الأيقونة (ICO)</label>
+          <select id="icoDimension" class="en-num">
+            <option value="16">16 x 16 (Favicon صغير)</option>
+            <option value="32" selected>32 x 32 (Favicon قياسي)</option>
+            <option value="48">48 x 48 (آيقونة سطح المكتب)</option>
+            <option value="64">64 x 64 (آيقونة متوسطة)</option>
+            <option value="128">128 x 128 (آيقونة كبيرة)</option>
+            <option value="256">256 x 256 (أقصى دقة ICO)</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="action-btn" id="convertBtn" type="button">تحويل وتحميل الصورة 🚀</button>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">🎁 Dark Gift</div>
+      <div class="footer-desc">أدوات • ألعاب • خلفيات • وأكثر</div>
+      <div class="footer-bottom">© 2026 Dark Gift</div>
+    </div>
+  </footer>
+
+  <!-- ملفات الجافاسكريبت: المشترك الأول وبعده ملف الأداة -->
+  <script src="../JS/shared.js"></script>
+  <script src="../JS/tool-image.js"></script>
+</body>
+</html>

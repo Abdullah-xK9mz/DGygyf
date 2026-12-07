@@ -1,0 +1,24 @@
+/* ============================================================
+   Dark Gift — أداة تحويل نص إلى QR (HTML/tool-qr.html)
+   1) مكان ظهور الرمز
+   2) تصميم الكمبيوتر
+   ============================================================ */
+
+/* ---------- 1) مكان ظهور الرمز ---------- */
+#qrOutput {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+#qrCanvas {
+  border: 8px solid #fff;
+  border-radius: 8px;
+  display: none;
+}
+
+/* ---------- 2) الكمبيوتر ---------- */
+@media (min-width: 900px) {
+  #qrOutput { margin-top: 24px; }
+  #qrCanvas { border-width: 14px; border-radius: 12px; }
+}

@@ -1,0 +1,21 @@
+/* ============================================================
+   Dark Gift — أداة مولّد البار كود (HTML/tool-barcode.html)
+   1) مكان ظهور البار كود
+   2) تصميم الكمبيوتر
+   ============================================================ */
+
+/* ---------- 1) مكان ظهور البار كود ---------- */
+.barcode-output {
+  display: flex;
+  justify-content: center;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  overflow-x: auto;
+}
+
+/* ---------- 2) الكمبيوتر ---------- */
+@media (min-width: 900px) {
+  .barcode-output { padding: 24px; border-radius: 14px; margin-top: 22px; }
+}

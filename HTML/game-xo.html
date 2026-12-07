@@ -1,0 +1,76 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>إكس أو — ألعاب Dark Gift ❌⭕</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/game-xo.css">
+</head>
+<body>
+
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html">الخلفيات</a>
+      <a href="games.html" class="active">الألعاب</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="tiktok.html">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <!-- صفحة لعبة إكس أو -->
+  <main class="page-container game-page" id="ox-page">
+
+    <div class="eyebrow">تحدي الذكاء والتكتيك</div>
+    <h1>لعبة <span>إكس أو</span> ❌⭕</h1>
+
+    <div class="hud">
+      <div class="stat-pill stat-player">اللاعب (X): <b id="ox-score-x">0</b></div>
+      <div class="stat-pill stat-comp">الخصم (O): <b id="ox-score-o">0</b></div>
+      <div class="select-wrap">
+        <select id="ox-mode">
+          <option value="ai-easy">ضد الكمبيوتر (سهل) 🥱</option>
+          <option value="ai-hard" selected>ضد الكمبيوتر (ذكي) 🧠</option>
+          <option value="pvp">لاعبين (نفس الجهاز) 👥</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- شبكة اللعب 3×3 -->
+    <div class="ox-grid" id="ox-grid"></div>
+
+    <div class="actions">
+      <button class="btn-nav-back btn-new-round" id="ox-reset-btn" type="button">جولة جديدة 🔄</button>
+      <a href="games.html" class="btn-nav-back">القائمة الرئيسية 📋</a>
+    </div>
+
+  </main>
+
+  <!-- شاشة نهاية الجولة -->
+  <div id="ox-winOverlay" class="overlay-modal">
+    <h2 id="ox-winTitle">🏆 الفائز!</h2>
+    <p id="ox-winDesc"></p>
+    <button class="win-btn" id="ox-win-btn" type="button">جولة جديدة 🔄</button>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">🎁 Dark Gift</div>
+      <div class="footer-desc">أدوات • ألعاب • خلفيات • وأكثر</div>
+      <div class="footer-bottom">© 2026 Dark Gift</div>
+    </div>
+  </footer>
+
+  <script src="../JS/shared.js"></script>
+
+  <script src="../JS/game-xo.js"></script>
+</body>
+</html>

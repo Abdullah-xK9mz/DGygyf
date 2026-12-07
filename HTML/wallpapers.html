@@ -1,0 +1,76 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/Y05YDvQL/icon-32x32.jpg">
+  <title>🖼️ خلفيات Dark Gift</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../CSS/base.css">
+  <link rel="stylesheet" href="../CSS/wallpapers.css">
+</head>
+<body>
+
+  <!-- شريط الموقع — أعلى الصفحة -->
+  <header>
+    <a href="../index.html" class="logo">🎁 Dark Gift</a>
+    <nav>
+      <a href="../index.html">الرئيسية</a>
+      <a href="wallpapers.html" class="active">الخلفيات</a>
+      <a href="games.html">الألعاب</a>
+      <a href="tools.html">الأدوات</a>
+      <a href="tiktok.html">TikTok Downloader</a>
+    </nav>
+  </header>
+
+  <div class="page-container">
+
+    <!-- الواجهة الرئيسية — Hero -->
+    <section class="hero">
+      <h1>🖼️ خلفيات Dark Gift</h1>
+      <p>خلفيات عالية الجودة للموبايل.</p>
+    </section>
+
+    <!-- فلاتر التصنيفات -->
+    <div class="filter-container">
+      <button class="filter-btn active" data-category="all" type="button">الكل</button>
+      <button class="filter-btn" data-category="anime" type="button">Anime</button>
+      <button class="filter-btn" data-category="football" type="button">Football</button>
+      <button class="filter-btn" data-category="cars" type="button">Cars</button>
+      <button class="filter-btn" data-category="nature" type="button">Nature</button>
+      <button class="filter-btn" data-category="flowers" type="button">Flowers</button>
+      <button class="filter-btn" data-category="animals" type="button">Animals</button>
+      <button class="filter-btn" data-category="cosmos" type="button">Cosmos</button>
+      <button class="filter-btn" data-category="Buildings" type="button">Buildings</button>
+      <button class="filter-btn" data-category="others" type="button">Others</button>
+    </div>
+
+    <!-- حاوية عرض الخلفيات (بتتملي من JS/wallpapers.js) -->
+    <div id="dynamic-gallery-container"></div>
+
+  </div>
+
+  <!-- شاشة المعاينة (Lightbox) -->
+  <div id="lightbox">
+    <button class="close-lightbox" id="lightbox-close-btn" type="button">✕</button>
+    <img id="lightbox-img" class="lightbox-content" src="" alt="معاينة الخلفية">
+    <button id="lightbox-download-btn" class="lightbox-download" type="button">تحميل الخلفية ⬇️</button>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">🎁 Dark Gift</div>
+      <div class="footer-desc">أدوات • ألعاب • خلفيات • وأكثر</div>
+      <div class="footer-bottom">© 2026 Dark Gift</div>
+    </div>
+  </footer>
+
+  <script src="../JS/shared.js"></script>
+
+  <script src="../JS/wallpapers.js"></script>
+</body>
+</html>
